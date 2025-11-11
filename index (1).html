@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aaron Willis — About Me</title>
+  <link rel="stylesheet" href="style.css" />
+  <meta name="description" content="About Me page for IT&C 101 HTML Lab." />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Aaron Willis</h1>
+      <p class="tagline"><strong><span id="greeting">Hello!</span></strong> I'm a BYU student exploring cybersecurity, creativity, and coaching.</p>
+      <nav aria-label="Page sections" class="nav">
+        <a href="#education">Education</a>
+        <a href="#interests">Interests</a>
+        <a href="#hobbies">Hobbies</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="intro" class="card">
+      <h2>Introduction</h2>
+      <p>
+        Hey! I'm <strong>Aaron</strong>. I love learning how things work—computers, people, and
+        organizations. I'm currently studying topics like <em>cybersecurity</em>,
+        <em>psychology</em>, and <em>nutrition & fitness</em>. Outside class, I coach
+        gymnastics/power tumbling, produce music, and play strategy games.
+      </p>
+      <p class="smallprint">This is a real student page for an IT&amp;C 101 lab (not a fictional character).</p>
+      <div class="inline-meta">
+        <span><strong>Local time:</strong> <span id="localTime"></span></span>
+        <button id="themeToggle" type="button" class="btn" aria-pressed="false">Toggle Theme</button>
+      </div>
+    </section>
+
+    <section id="education" class="card">
+      <h2>Education</h2>
+      <p>
+        I'm a student at <strong>Brigham Young University</strong> taking courses such as
+        <em>IT&amp;C 101 (Intro to Cybersecurity)</em>, World Civilizations, and Religion.
+        I enjoy hands-on labs and projects that blend technical skills with critical thinking.
+      </p>
+      <p>
+        Recent learning highlights include basic networking concepts, web fundamentals (HTML/CSS/JS),
+        and the security mindset—thinking like both a defender and an attacker.
+      </p>
+    </section>
+
+    <section id="interests" class="card">
+      <h2>Interests</h2>
+      <p>
+        Cybersecurity, digital creativity, coaching, and music production. I like turning
+        abstract ideas into <em>practical</em> tools or experiences—whether it's a secure
+        configuration, a training plan, or a new song in my DAW.
+      </p>
+      <p>
+        I'm also into strategy games (hello, Age of Empires II!). They sharpen planning,
+        resource management, and adaptability—skills that translate surprisingly well to
+        security and real life.
+      </p>
+    </section>
+
+    <section id="hobbies" class="card">
+      <h2>Hobbies</h2>
+      <p>
+        <strong>Gymnastics &amp; Power Tumbling:</strong> I coach athletes and work on
+        strength, mobility, and safe progressions. I love seeing people unlock new skills.
+      </p>
+      <p>
+        <strong>Music Production:</strong> I record and mix tracks using tools like
+        Reaper and vocal processing plugins. It's a creative outlet that teaches
+        attention to detail.
+      </p>
+      <p>
+        <strong>Writing:</strong> I enjoy crafting dystopian sci‑fi stories and
+        world‑building. It keeps my imagination active.
+      </p>
+    </section>
+
+    <section id="experience" class="card">
+      <h2>Experience</h2>
+      <p>
+        Coaching has taught me leadership, communication, and risk management.
+        In tech coursework, I’ve built small web projects and practiced secure
+        habits like password managers, MFA, and careful data handling.
+      </p>
+      <p>
+        I’m developing an <em>awareness</em> mindset as a coach and as a future
+        security practitioner: observe patterns, spot weak links, and improve systems.
+      </p>
+    </section>
+
+    <section id="projects" class="card">
+      <h2>Projects</h2>
+      <p>
+        <strong>About Me Website (this page):</strong> Built with semantic HTML, clean CSS,
+        and a bit of JavaScript for interactivity.
+      </p>
+      <p>
+        <strong>Creative Writing:</strong> Drafting a sci‑fi/dystopian novel featuring
+        themes of resilience and ethics in tech‑driven worlds.
+      </p>
+      <div class="fun-facts">
+        <button id="factButton" class="btn" type="button" aria-controls="factOutput">Random Fun Fact</button>
+        <span id="factOutput" class="fact"></span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> Aaron Willis. Built for IT&amp;C 101.</p>
+      <p class="smallprint">Last updated: <span id="lastUpdated"></span></p>
+    </div>
+  </footer>
+
+  <script>
+    // Greeting based on time of day
+    (function () {
+      const hour = new Date().getHours();
+      const greeting = hour < 12 ? "Good morning!" : (hour < 18 ? "Good afternoon!" : "Good evening!");
+      document.getElementById("greeting").textContent = greeting;
+    })();
+
+    // Live local time display
+    (function renderClock() {
+      const el = document.getElementById("localTime");
+      function tick() {
+        el.textContent = new Date().toLocaleString();
+      }
+      tick();
+      setInterval(tick, 1000);
+    })();
+
+    // Theme toggle (light/dark)
+    (function () {
+      const btn = document.getElementById("themeToggle");
+      const root = document.documentElement;
+      const key = "theme-pref";
+      function setTheme(mode) {
+        root.setAttribute("data-theme", mode);
+        localStorage.setItem(key, mode);
+        btn.setAttribute("aria-pressed", mode === "dark");
+      }
+      const saved = localStorage.getItem(key) || "light";
+      setTheme(saved);
+      btn.addEventListener("click", () => {
+        const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+        setTheme(next);
+      });
+    })();
+
+    // Fun fact button
+    (function () {
+      const facts = [
+        "In cybersecurity, 'defense in depth' layers controls to reduce risk.",
+        "Strong passphrases are easier to remember and harder to crack.",
+        "AOE2 build orders are like playbooks—great for repeatable outcomes.",
+        "Coaching and security both rely on spotting small form errors early.",
+        "Least privilege is a core principle: only the access you need."
+      ];
+      const out = document.getElementById("factOutput");
+      document.getElementById("factButton").addEventListener("click", function () {
+        const pick = facts[Math.floor(Math.random() * facts.length)];
+        out.textContent = pick;
+      });
+    })();
+
+    // Footer metadata
+    (function () {
+      document.getElementById("year").textContent = new Date().getFullYear();
+      document.getElementById("lastUpdated").textContent = new Date().toLocaleDateString();
+    })();
+  </script>
+</body>
+</html>
